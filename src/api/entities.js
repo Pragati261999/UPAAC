@@ -1,9 +1,22 @@
-// JSON CRUD client. Replaces the Base44 server-side entity layer with calls to a
-// local json-server REST API (see db.json + `npm run api`). The query / sort /
-// pagination semantics mirror what the original server functions relied on, so the
-// rest of the app keeps working unchanged.
+// JSON CRUD client. Replaces the Base44 server-side entity layer.
+//
+// Two interchangeable backends, chosen at build time:
+//   • If VITE_API_URL is set  -> talk REST to a json-server (local `npm run dev`).
+//   • If it is NOT set         -> use an in-browser localStorage store seeded from
+//                                 db.json (the static Vercel deployment). No server.
+//
+// The query / sort / pagination semantics mirror what the original server
+// functions relied on, so the rest of the app keeps working unchanged either way.
 
-const API = import.meta.env.VITE_API_URL || "http://localhost:4000";
+import { localStore } from "./local-store";
+
+const API = import.meta.env.VITE_API_URL;
+
+// Exposed so the auth layer can call dedicated server routes (e.g. /auth/login)
+// when a real REST backend is configured, instead of comparing credentials in
+// the browser.
+export const API_BASE = API || null;
+export const usingRemoteApi = Boolean(API);
 
 async function http(path, opts = {}) {
   const res = await fetch(`${API}${path}`, {
@@ -17,6 +30,25 @@ async function http(path, opts = {}) {
   const text = await res.text();
   return text ? JSON.parse(text) : null;
 }
+
+const enc = encodeURIComponent;
+
+// Low-level transport: REST when an API URL is configured, otherwise localStorage.
+const backend = API
+  ? {
+      getAll: (c) => http(`/${c}`),
+      getOne: (c, id) => http(`/${c}/${enc(id)}`),
+      create: (c, body) => http(`/${c}`, { method: "POST", body: JSON.stringify(body) }),
+      patch: (c, id, p) => http(`/${c}/${enc(id)}`, { method: "PATCH", body: JSON.stringify(p) }),
+      remove: (c, id) => http(`/${c}/${enc(id)}`, { method: "DELETE" }),
+    }
+  : {
+      getAll: async (c) => localStore.getAll(c),
+      getOne: async (c, id) => localStore.getOne(c, id),
+      create: async (c, body) => localStore.create(c, body),
+      patch: async (c, id, p) => localStore.patch(c, id, p),
+      remove: async (c, id) => localStore.remove(c, id),
+    };
 
 export const uid = () =>
   (globalThis.crypto?.randomUUID?.() ??
@@ -82,7 +114,7 @@ function paginate(rows, limit, cursor) {
 }
 
 function makeEntity(collection) {
-  const all = () => http(`/${collection}`);
+  const all = () => backend.getAll(collection);
   return {
     async list({ sort, limit, cursor } = {}) {
       return paginate(sortRows(await all(), sort), limit, cursor);
@@ -97,23 +129,17 @@ function makeEntity(collection) {
       return rows.length;
     },
     async get(id) {
-      return http(`/${collection}/${encodeURIComponent(id)}`);
+      return backend.getOne(collection, id);
     },
     async create(body) {
       const now = new Date().toISOString();
-      return http(`/${collection}`, {
-        method: "POST",
-        body: JSON.stringify({ id: uid(), created_date: now, updated_date: now, ...body }),
-      });
+      return backend.create(collection, { id: uid(), created_date: now, updated_date: now, ...body });
     },
     async update(id, patch) {
-      return http(`/${collection}/${encodeURIComponent(id)}`, {
-        method: "PATCH",
-        body: JSON.stringify({ ...patch, updated_date: new Date().toISOString() }),
-      });
+      return backend.patch(collection, id, { ...patch, updated_date: new Date().toISOString() });
     },
     async delete(id) {
-      return http(`/${collection}/${encodeURIComponent(id)}`, { method: "DELETE" });
+      return backend.remove(collection, id);
     },
   };
 }

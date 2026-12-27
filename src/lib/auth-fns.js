@@ -2,7 +2,7 @@
 // user's id lives in localStorage and credentials are checked against the JSON API.
 // Same export names / return shapes the auth pages expect.
 
-import { entities } from "@/api/entities";
+import { API_BASE, entities } from "@/api/entities";
 import { clearSession, getCurrentUser, sanitize, setSession } from "@/lib/auth-store";
 import { DEFAULT_PASSWORD_POLICY, validatePasswordAgainstPolicy } from "@/lib/passwordPolicy";
 import { PORTAL_ROLES } from "@/lib/portalRoles";
@@ -26,6 +26,30 @@ export async function getAuthConfig() {
 }
 
 export async function loginWithPassword({ data } = {}) {
+  // Remote backend: verify credentials server-side so passwords never reach the
+  // browser. The /api/auth/login route returns an already-sanitized user.
+  if (API_BASE) {
+    const res = await fetch(`${API_BASE}/auth/login`, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ email: data.email, password: data.password }),
+    });
+    if (!res.ok) {
+      let message = res.status === 403 ? "Please verify your email address before signing in." : "Invalid email or password";
+      try {
+        const body = await res.json();
+        if (body?.error) message = body.error;
+      } catch {
+        /* keep default message */
+      }
+      throw Object.assign(new Error(message), { status: res.status });
+    }
+    const { user } = await res.json();
+    setSession(user.id);
+    return { ok: true, user };
+  }
+
+  // Local (in-browser) store: compare in the browser against the seeded data.
   const user = await findUserByEmail(data.email);
   if (!user || user.password !== data.password) {
     throw Object.assign(new Error("Invalid email or password"), { status: 401 });
