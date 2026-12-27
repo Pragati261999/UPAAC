@@ -1,0 +1,479 @@
+{
+  "users": [
+    {
+      "id": "u-super",
+      "email": "admin@upaac.local",
+      "full_name": "UPAAC Super Admin",
+      "password": "Admin@12345",
+      "role": "admin",
+      "portal_role": "super_admin",
+      "is_active": true,
+      "email_verified": true,
+      "permissions": null,
+      "membership_status": null,
+      "created_date": "2026-01-02T09:00:00.000Z",
+      "updated_date": "2026-01-02T09:00:00.000Z"
+    },
+    {
+      "id": "u-member",
+      "email": "member@upaac.local",
+      "full_name": "Asha Verma",
+      "password": "Member@123",
+      "role": "user",
+      "portal_role": "member",
+      "is_active": true,
+      "email_verified": true,
+      "permissions": {
+        "dashboard": {
+          "view": true
+        },
+        "members": {
+          "view": false,
+          "add": false,
+          "edit": false,
+          "delete": false,
+          "download": false
+        },
+        "activities": {
+          "view": false,
+          "add": false,
+          "edit": false,
+          "delete": true,
+          "download": false
+        },
+        "library": {
+          "view": true,
+          "add": false,
+          "edit": false,
+          "delete": false,
+          "download": true
+        },
+        "announcements": {
+          "view": false,
+          "add": false,
+          "edit": false,
+          "delete": false,
+          "download": false
+        },
+        "subscribers": {
+          "view": false,
+          "add": false,
+          "edit": false,
+          "delete": false,
+          "download": false
+        },
+        "messages": {
+          "view": false,
+          "add": false,
+          "edit": false,
+          "delete": false,
+          "download": false
+        },
+        "reports": {
+          "view": false,
+          "download": false
+        },
+        "logs": {
+          "view": false,
+          "download": false
+        },
+        "profile": {
+          "view": true,
+          "edit": true
+        }
+      },
+      "membership_status": "approved",
+      "membership_type": "Life Member",
+      "membership_id": "UPAAC-2024-AV21",
+      "membership_approved_at": "2024-03-10T00:00:00.000Z",
+      "valid_until": "Lifetime",
+      "phone": "+91 90000 11111",
+      "institution": "Lucknow University",
+      "research_interests": "Variable stars, astrophotography",
+      "created_date": "2026-01-03T09:00:00.000Z",
+      "updated_date": "2026-12-27T05:32:14.426Z"
+    }
+  ],
+  "members": [
+    {
+      "id": "m-1",
+      "full_name": "Sumit Kumar Shrivastava",
+      "designation": "Founder & President",
+      "institution": "UPAAC, Lucknow",
+      "email": "upastroclub@gmail.com",
+      "city": "Lucknow",
+      "state": "Uttar Pradesh",
+      "photo": "",
+      "membership_type": "Founder",
+      "membership_id": "UPAAC-2007-0001",
+      "join_year": 2007,
+      "bio": "Founder of the Uttar Pradesh Amateur Astronomers Club, dedicated to popularising astronomy across the state since 2007.",
+      "experience": "15+ years of science outreach, telescope making workshops and public observing sessions.",
+      "research_areas": [
+        "Outreach",
+        "Telescope Making",
+        "Lunar Observation"
+      ],
+      "achievements": "Organised 200+ public astronomy events and school programmes.",
+      "contributions": "Built UPAAC into a government-recognised astronomy club.",
+      "status": "active",
+      "is_founder": true,
+      "featured": true,
+      "created_date": "2026-01-02T09:00:00.000Z",
+      "updated_date": "2026-01-02T09:00:00.000Z"
+    },
+    {
+      "id": "m-2",
+      "full_name": "Asha Verma",
+      "designation": "Research Member",
+      "institution": "Lucknow University",
+      "email": "member@upaac.local",
+      "city": "Lucknow",
+      "state": "Uttar Pradesh",
+      "photo": "",
+      "membership_type": "Life Member",
+      "membership_id": "UPAAC-2024-AV21",
+      "join_year": 2018,
+      "bio": "Astrophysics researcher focusing on variable stars and astrophotography.",
+      "experience": "Mentors students for astronomy olympiads.",
+      "research_areas": [
+        "Variable Stars",
+        "Astrophotography"
+      ],
+      "achievements": "Published observations of several long-period variables.",
+      "contributions": "Leads UPAAC's astrophotography circle.",
+      "status": "active",
+      "is_founder": false,
+      "featured": true,
+      "created_date": "2026-01-03T09:00:00.000Z",
+      "updated_date": "2026-01-03T09:00:00.000Z"
+    },
+    {
+      "id": "m-3",
+      "full_name": "Ravi Prakash",
+      "designation": "Instructor",
+      "institution": "Govt. Inter College, Kanpur",
+      "email": "",
+      "city": "Kanpur",
+      "state": "Uttar Pradesh",
+      "photo": "",
+      "membership_type": "Annual Member",
+      "membership_id": "UPAAC-2023-RP09",
+      "join_year": 2020,
+      "bio": "Physics teacher running an astronomy club for school students.",
+      "experience": "Conducts sky-watching sessions for rural schools.",
+      "research_areas": [
+        "Science Education",
+        "Outreach"
+      ],
+      "achievements": "Trained 500+ students in basic astronomy.",
+      "contributions": "Coordinates UPAAC's school outreach in Kanpur.",
+      "status": "active",
+      "is_founder": false,
+      "featured": false,
+      "created_date": "2026-01-04T09:00:00.000Z",
+      "updated_date": "2026-01-04T09:00:00.000Z"
+    },
+    {
+      "id": "90c862c6-1f42-4c03-a8b7-55abc8662971",
+      "created_date": "2026-12-27T15:14:10.913Z",
+      "updated_date": "2026-12-27T15:14:10.913Z",
+      "full_name": "Pragati",
+      "membership_type": "Annual Member",
+      "membership_id": "UPAAC-2026-JKGQ",
+      "status": "active",
+      "join_year": 2026,
+      "email": "tpragati67@gmail.com"
+    }
+  ],
+  "activities": [
+    {
+      "id": "a-1",
+      "title": "Winter Star Party 2027",
+      "type": "observing_session",
+      "summary": "A night of deep-sky observing with UPAAC telescopes.",
+      "description": "Join UPAAC for a guided observing session covering the winter constellations, the Orion Nebula and Jupiter. Telescopes provided; beginners welcome.",
+      "start_date": "2027-01-15",
+      "end_date": "2027-01-15",
+      "time": "7:00 PM onwards",
+      "venue": "Surajkund Park, Lucknow",
+      "mode": "offline",
+      "image": "",
+      "registration_url": "",
+      "status": "upcoming",
+      "featured": true,
+      "is_public": true,
+      "tags": [
+        "observing",
+        "deep-sky",
+        "beginners"
+      ],
+      "created_date": "2026-11-20T09:00:00.000Z",
+      "updated_date": "2026-11-20T09:00:00.000Z"
+    },
+    {
+      "id": "a-2",
+      "title": "Telescope Making Workshop",
+      "type": "workshop",
+      "summary": "Hands-on workshop on building a simple Newtonian reflector.",
+      "description": "A two-day workshop covering optics, mirror grinding basics and assembling a small reflector telescope.",
+      "start_date": "2027-02-08",
+      "end_date": "2027-02-09",
+      "time": "10:00 AM - 4:00 PM",
+      "venue": "Vigyan Bhavan, Lucknow",
+      "mode": "offline",
+      "image": "",
+      "registration_url": "",
+      "status": "upcoming",
+      "featured": false,
+      "is_public": true,
+      "tags": [
+        "workshop",
+        "optics",
+        "DIY"
+      ],
+      "created_date": "2026-11-22T09:00:00.000Z",
+      "updated_date": "2026-11-22T09:00:00.000Z"
+    },
+    {
+      "id": "a-3",
+      "title": "National Astronomy Olympiad Orientation",
+      "type": "lecture",
+      "summary": "Orientation lecture for olympiad aspirants.",
+      "description": "An introductory lecture on the syllabus and preparation strategy for the national astronomy olympiad.",
+      "start_date": "2026-10-05",
+      "end_date": "2026-10-05",
+      "time": "5:00 PM",
+      "venue": "Online",
+      "mode": "online",
+      "image": "",
+      "registration_url": "",
+      "status": "completed",
+      "featured": false,
+      "is_public": true,
+      "tags": [
+        "olympiad",
+        "students"
+      ],
+      "created_date": "2026-09-20T09:00:00.000Z",
+      "updated_date": "2026-09-20T09:00:00.000Z"
+    }
+  ],
+  "content_items": [
+    {
+      "id": "c-1",
+      "title": "Introduction to the Night Sky",
+      "category": "lecture",
+      "description": "A beginner-friendly lecture on finding constellations, planets and the Moon.",
+      "media_type": "link",
+      "media_url": "https://www.youtube.com/watch?v=0jHsq36_NTU",
+      "file_uri": "",
+      "thumbnail": "",
+      "author": "Sumit Kumar Shrivastava",
+      "tags": [
+        "beginner",
+        "constellations"
+      ],
+      "publish_date": "2026-08-01",
+      "access": "public",
+      "status": "published",
+      "created_date": "2026-08-01T09:00:00.000Z",
+      "updated_date": "2026-08-01T09:00:00.000Z"
+    },
+    {
+      "id": "c-2",
+      "title": "Astrophotography Field Guide (PDF)",
+      "category": "study_material",
+      "description": "A members-only guide to capturing deep-sky objects with a DSLR.",
+      "media_type": "link",
+      "media_url": "",
+      "file_uri": "",
+      "thumbnail": "",
+      "author": "Asha Verma",
+      "tags": [
+        "astrophotography",
+        "guide"
+      ],
+      "publish_date": "2026-09-12",
+      "access": "restricted",
+      "status": "published",
+      "created_date": "2026-09-12T09:00:00.000Z",
+      "updated_date": "2026-09-12T09:00:00.000Z"
+    },
+    {
+      "id": "c-3",
+      "title": "UPAAC Archive: First Public Star Party, 2008",
+      "category": "photograph",
+      "description": "Historical photographs from UPAAC's first public star party.",
+      "media_type": "image",
+      "media_url": "",
+      "file_uri": "",
+      "thumbnail": "",
+      "author": "UPAAC Archives",
+      "tags": [
+        "history",
+        "archive"
+      ],
+      "publish_date": "2026-07-15",
+      "access": "public",
+      "status": "published",
+      "created_date": "2026-07-15T09:00:00.000Z",
+      "updated_date": "2026-07-15T09:00:00.000Z"
+    }
+  ],
+  "announcements": [
+    {
+      "id": "n-1",
+      "title": "UPAAC recognised as a government-funded astronomy club",
+      "category": "achievement",
+      "summary": "A milestone for amateur astronomy in Uttar Pradesh.",
+      "body": "We are proud to announce that UPAAC has been recognised and supported as a government-funded astronomy club, enabling us to expand our outreach across the state.",
+      "image": "",
+      "publish_date": "2026-11-01",
+      "is_pinned": true,
+      "status": "published",
+      "created_date": "2026-11-01T09:00:00.000Z",
+      "updated_date": "2026-11-01T09:00:00.000Z"
+    },
+    {
+      "id": "n-2",
+      "title": "Registrations open for the Winter Star Party",
+      "category": "notice",
+      "summary": "Reserve your spot for the January observing session.",
+      "body": "Registrations are now open for the Winter Star Party 2027. Limited telescopes are available on a first-come basis.",
+      "image": "",
+      "publish_date": "2026-11-18",
+      "is_pinned": false,
+      "status": "published",
+      "created_date": "2026-11-18T09:00:00.000Z",
+      "updated_date": "2026-11-18T09:00:00.000Z"
+    }
+  ],
+  "subscribers": [
+    {
+      "id": "s-1",
+      "full_name": "Neha Singh",
+      "email": "neha.singh@example.com",
+      "phone": "+91 98765 43210",
+      "membership_type": "Annual Member",
+      "stakeholder_type": "student",
+      "subscribed_email": true,
+      "subscribed_sms": false,
+      "status": "pending",
+      "membership_id": "",
+      "approved_at": "",
+      "valid_until": "",
+      "approved_by": "",
+      "decision_note": "",
+      "created_date": "2026-12-20T09:00:00.000Z",
+      "updated_date": "2026-12-20T09:00:00.000Z"
+    },
+    {
+      "id": "e31a096f-6067-4e17-944d-9b63f7d38a93",
+      "created_date": "2026-12-27T15:13:46.734Z",
+      "updated_date": "2026-12-27T15:14:10.853Z",
+      "full_name": "Pragati",
+      "email": "tpragati67@gmail.com",
+      "phone": "8678655747",
+      "membership_type": "Annual Member",
+      "subscribed_email": true,
+      "status": "active",
+      "membership_id": "UPAAC-2026-JKGQ",
+      "approved_at": "2026-12-27T15:14:10.793Z",
+      "valid_until": "2027-12-27",
+      "approved_by": "admin@upaac.local",
+      "decision_note": ""
+    }
+  ],
+  "contact_messages": [
+    {
+      "id": "msg-1",
+      "name": "Rahul Gupta",
+      "email": "rahul@example.com",
+      "phone": "+91 91234 56789",
+      "subject": "School astronomy club",
+      "message": "We would like UPAAC to help set up an astronomy club at our school. Please advise on next steps.",
+      "status": "new",
+      "created_date": "2026-12-22T09:00:00.000Z",
+      "updated_date": "2026-12-22T09:00:00.000Z"
+    }
+  ],
+  "pending_invites": [],
+  "portal_settings": [
+    {
+      "id": "set-1",
+      "key": "site",
+      "registration_enabled": true,
+      "logo_url": "",
+      "created_date": "2026-01-01T09:00:00.000Z",
+      "updated_date": "2026-01-01T09:00:00.000Z"
+    }
+  ],
+  "activity_logs": [
+    {
+      "id": "log-1",
+      "actor_id": "u-super",
+      "actor_name": "UPAAC Super Admin",
+      "actor_email": "admin@upaac.local",
+      "actor_role": "super_admin",
+      "action": "login",
+      "module": "Authentication",
+      "target": "",
+      "detail": "Signed in as Super Admin",
+      "created_date": "2026-12-26T09:00:00.000Z",
+      "updated_date": "2026-12-26T09:00:00.000Z"
+    },
+    {
+      "id": "ca1ea057-2d1a-4ba1-9271-1f59fed4162c",
+      "created_date": "2026-12-27T05:29:16.617Z",
+      "updated_date": "2026-12-27T05:29:16.617Z",
+      "actor_id": "u-super",
+      "actor_name": "UPAAC Super Admin",
+      "actor_email": "admin@upaac.local",
+      "actor_role": "super_admin",
+      "action": "logout",
+      "module": "Authentication",
+      "target": "",
+      "detail": "Signed out"
+    },
+    {
+      "id": "0cc72aae-dabc-45b9-b0e7-1ce0258962b3",
+      "created_date": "2026-12-27T05:32:14.466Z",
+      "updated_date": "2026-12-27T05:32:14.466Z",
+      "actor_id": "u-super",
+      "actor_name": "UPAAC Super Admin",
+      "actor_email": "admin@upaac.local",
+      "actor_role": "super_admin",
+      "action": "settings",
+      "module": "Users",
+      "target": "member@upaac.local",
+      "detail": "Permissions updated for Member"
+    },
+    {
+      "id": "3066848e-119a-4779-a387-f0beb8efa9b1",
+      "created_date": "2026-12-27T05:32:37.885Z",
+      "updated_date": "2026-12-27T05:32:37.885Z",
+      "actor_id": "u-super",
+      "actor_name": "UPAAC Super Admin",
+      "actor_email": "admin@upaac.local",
+      "actor_role": "super_admin",
+      "action": "logout",
+      "module": "Authentication",
+      "target": "",
+      "detail": "Signed out"
+    },
+    {
+      "id": "ffff8aea-b7e3-41b2-b89e-9dd04788e0c0",
+      "created_date": "2026-12-27T15:13:46.970Z",
+      "updated_date": "2026-12-27T15:13:46.970Z",
+      "actor_id": "tpragati67@gmail.com",
+      "actor_name": "Pragati",
+      "actor_email": "tpragati67@gmail.com",
+      "actor_role": "member",
+      "action": "create",
+      "module": "Subscriptions",
+      "target": "tpragati67@gmail.com",
+      "detail": "Membership request — Annual Member"
+    }
+  ]
+}

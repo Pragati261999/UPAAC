@@ -1,0 +1,214 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --background: 210 40% 98%;
+    --foreground: 222 47% 11%;
+    --card: 0 0% 100%;
+    --card-foreground: 222 47% 11%;
+    --popover: 0 0% 100%;
+    --popover-foreground: 222 47% 11%;
+    --primary: 224 64% 22%;
+    --primary-foreground: 210 40% 98%;
+    --secondary: 214 32% 91%;
+    --secondary-foreground: 222 47% 11%;
+    --muted: 210 40% 96%;
+    --muted-foreground: 215 16% 42%;
+    --accent: 210 40% 94%;
+    --accent-foreground: 222 47% 11%;
+    --destructive: 0 72% 51%;
+    --destructive-foreground: 210 40% 98%;
+    --border: 214 32% 88%;
+    --input: 214 32% 86%;
+    --ring: 224 64% 40%;
+    --gold: 36 92% 50%;
+    --gold-foreground: 222 47% 11%;
+    --chart-1: 224 64% 40%;
+    --chart-2: 36 92% 50%;
+    --chart-3: 199 89% 48%;
+    --chart-4: 262 60% 55%;
+    --chart-5: 173 58% 39%;
+    --radius: 0.75rem;
+    --font-heading: 'Space Grotesk', ui-sans-serif, system-ui, sans-serif;
+    --font-body: 'Inter', ui-sans-serif, system-ui, sans-serif;
+    --font-display: 'Space Grotesk', ui-sans-serif, system-ui, sans-serif;
+    --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
+    --sidebar-background: 224 60% 13%;
+    --sidebar-foreground: 214 32% 91%;
+    --sidebar-primary: 36 92% 50%;
+    --sidebar-primary-foreground: 222 47% 11%;
+    --sidebar-accent: 224 50% 20%;
+    --sidebar-accent-foreground: 0 0% 100%;
+    --sidebar-border: 224 45% 22%;
+    --sidebar-ring: 36 92% 50%;
+  }
+
+  .dark {
+    --background: 222 47% 6%;
+    --foreground: 30 20% 95%;
+    --card: 222 42% 9%;
+    --card-foreground: 30 20% 95%;
+    --popover: 222 42% 9%;
+    --popover-foreground: 30 20% 95%;
+    --primary: 38 45% 93%;
+    --primary-foreground: 222 47% 11%;
+    --secondary: 222 30% 14%;
+    --secondary-foreground: 30 20% 95%;
+    --muted: 222 30% 13%;
+    --muted-foreground: 30 12% 68%;
+    --accent: 222 30% 16%;
+    --accent-foreground: 30 20% 95%;
+    --destructive: 0 63% 50%;
+    --destructive-foreground: 210 40% 98%;
+    --border: 222 28% 18%;
+    --input: 222 28% 22%;
+    --ring: 36 92% 55%;
+    --gold: 36 92% 55%;
+    --gold-foreground: 222 47% 11%;
+    --sidebar-background: 222 47% 8%;
+    --sidebar-foreground: 214 32% 91%;
+    --sidebar-primary: 36 92% 55%;
+    --sidebar-primary-foreground: 222 47% 11%;
+    --sidebar-accent: 222 40% 15%;
+    --sidebar-accent-foreground: 0 0% 100%;
+    --sidebar-border: 222 40% 18%;
+    --sidebar-ring: 36 92% 55%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+
+  body {
+    @apply bg-background text-foreground font-body antialiased;
+  }
+
+  h1, h2, h3, h4 {
+    @apply font-heading;
+  }
+}
+
+@layer components {
+  .portal-container {
+    @apply mx-auto w-full max-w-7xl px-4 sm:px-6 lg:px-8;
+  }
+
+  .cosmic-band {
+    --cosmic: radial-gradient(ellipse 60% 80% at 15% 10%, hsl(224 64% 30% / 0.55), transparent 60%),
+      radial-gradient(ellipse 50% 70% at 90% 90%, hsl(36 92% 50% / 0.18), transparent 60%),
+      linear-gradient(160deg, hsl(224 60% 12%), hsl(224 64% 18%) 55%, hsl(230 55% 10%));
+    background-color: hsl(224 60% 12%);
+    background-image: var(--cosmic);
+  }
+
+  .star-field {
+    --stars: radial-gradient(1px 1px at 20% 30%, hsl(0 0% 100% / 0.9), transparent),
+      radial-gradient(1px 1px at 70% 15%, hsl(0 0% 100% / 0.7), transparent),
+      radial-gradient(1.5px 1.5px at 45% 65%, hsl(0 0% 100% / 0.8), transparent),
+      radial-gradient(1px 1px at 85% 55%, hsl(0 0% 100% / 0.6), transparent),
+      radial-gradient(1px 1px at 10% 80%, hsl(0 0% 100% / 0.6), transparent),
+      radial-gradient(1.5px 1.5px at 60% 85%, hsl(0 0% 100% / 0.5), transparent),
+      radial-gradient(1px 1px at 33% 10%, hsl(0 0% 100% / 0.7), transparent);
+    /* Stars sit on top of the cosmic gradient when both classes are used together. */
+    background-image: var(--stars), var(--cosmic, none);
+    background-size: 600px 600px, cover;
+    background-repeat: repeat, no-repeat;
+  }
+
+  .prose-portal p {
+    @apply text-muted-foreground leading-relaxed;
+  }
+}
+
+/* ---- Home page motion & cosmic decoration ---- */
+@keyframes star-twinkle {
+  0%, 100% { opacity: 0.35; }
+  50% { opacity: 1; }
+}
+@keyframes float-y {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-10px); }
+}
+@keyframes orbit-spin {
+  to { transform: rotate(360deg); }
+}
+@keyframes shooting-star {
+  0% { transform: translate3d(0, 0, 0) rotate(32deg); opacity: 0; }
+  6% { opacity: 1; }
+  38% { transform: translate3d(340px, 220px, 0) rotate(32deg); opacity: 0; }
+  100% { transform: translate3d(340px, 220px, 0) rotate(32deg); opacity: 0; }
+}
+@keyframes gradient-pan {
+  0%, 100% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+}
+@keyframes nebula-drift {
+  0%, 100% { transform: translate3d(0, 0, 0) scale(1); }
+  50% { transform: translate3d(36px, -24px, 0) scale(1.1); }
+}
+@keyframes glow-pulse {
+  0%, 100% { opacity: 0.55; transform: scale(1); }
+  50% { opacity: 1; transform: scale(1.07); }
+}
+
+.hero-stars {
+  background-image:
+    radial-gradient(1px 1px at 12% 18%, hsl(0 0% 100% / 0.9), transparent),
+    radial-gradient(1px 1px at 68% 12%, hsl(0 0% 100% / 0.6), transparent),
+    radial-gradient(1.5px 1.5px at 42% 64%, hsl(0 0% 100% / 0.85), transparent),
+    radial-gradient(1px 1px at 86% 52%, hsl(0 0% 100% / 0.55), transparent),
+    radial-gradient(1px 1px at 8% 82%, hsl(0 0% 100% / 0.6), transparent),
+    radial-gradient(1.5px 1.5px at 58% 88%, hsl(0 0% 100% / 0.5), transparent),
+    radial-gradient(1px 1px at 30% 36%, hsl(0 0% 100% / 0.7), transparent),
+    radial-gradient(1px 1px at 94% 26%, hsl(0 0% 100% / 0.75), transparent);
+  background-size: 460px 460px;
+  background-repeat: repeat;
+}
+.hero-stars-far {
+  background-image:
+    radial-gradient(1px 1px at 24% 44%, hsl(0 0% 100% / 0.55), transparent),
+    radial-gradient(1px 1px at 76% 70%, hsl(0 0% 100% / 0.45), transparent),
+    radial-gradient(1px 1px at 52% 20%, hsl(0 0% 100% / 0.5), transparent),
+    radial-gradient(1px 1px at 88% 88%, hsl(0 0% 100% / 0.4), transparent);
+  background-size: 300px 300px;
+  background-repeat: repeat;
+}
+.shooting-star {
+  position: absolute;
+  width: 120px;
+  height: 2px;
+  border-radius: 9999px;
+  background: linear-gradient(90deg, hsl(0 0% 100% / 0.95), hsl(0 0% 100% / 0));
+  filter: drop-shadow(0 0 6px hsl(0 0% 100% / 0.6));
+  opacity: 0;
+}
+.glow-gold {
+  box-shadow: 0 0 24px 4px hsl(var(--gold) / 0.55);
+}
+.glow-gold-soft {
+  box-shadow: 0 0 60px hsl(var(--gold) / 0.35);
+}
+
+.animate-twinkle { animation: star-twinkle 4.5s ease-in-out infinite; }
+.animate-twinkle-slow { animation: star-twinkle 7s ease-in-out infinite; }
+.animate-float { animation: float-y 6s ease-in-out infinite; }
+.animate-orbit { animation: orbit-spin 22s linear infinite; }
+.animate-orbit-slow { animation: orbit-spin 40s linear infinite reverse; }
+.animate-shooting-star { animation: shooting-star 9s ease-in infinite; }
+.animate-gradient-pan { background-size: 200% auto; animation: gradient-pan 6s ease infinite; }
+.animate-nebula { animation: nebula-drift 16s ease-in-out infinite; }
+.animate-glow { animation: glow-pulse 5s ease-in-out infinite; }
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-twinkle, .animate-twinkle-slow, .animate-float, .animate-orbit,
+  .animate-orbit-slow, .animate-shooting-star, .animate-gradient-pan,
+  .animate-nebula, .animate-glow {
+    animation: none;
+  }
+}
