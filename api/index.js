@@ -1,5 +1,11 @@
 // json-server-compatible REST API backed by Postgres (Neon).
 //
+// All /api/* requests are funnelled here by a rewrite in vercel.json
+//   { "source": "/api/(.*)", "destination": "/api/index?__path=$1" }
+// so routing does not depend on filesystem catch-all behaviour. The original
+// sub-path arrives as the __path query value (e.g. "members", "members/42",
+// "auth/login").
+//
 //   POST   /api/auth/login        -> verify credentials server-side, return a
 //                                    sanitized user (no secret fields ever leave
 //                                    the server)
@@ -9,13 +15,10 @@
 //   PATCH  /api/:collection/:id     -> shallow-merge patch, returns merged record
 //   DELETE /api/:collection/:id     -> 204
 //
-// The frontend points VITE_API_URL at "/api" in production, so the existing HTTP
-// data layer works unchanged against this same-origin API.
-//
 // Secret fields (password / password_hash) are stripped from every response.
 // Credentials are only ever checked inside this server, never returned.
 
-import { ensureSeeded, query, uid } from "./_db.js";
+import { DbNotConfiguredError, ensureSeeded, query, uid } from "./_db.js";
 
 const COLLECTIONS = new Set([
   "users",
@@ -52,9 +55,24 @@ function parseBody(req) {
   return req.body;
 }
 
+// Resolve the request's /api sub-path into segments, from either the rewrite's
+// __path query value or (as a fallback) the raw URL.
+function pathSegments(req) {
+  let raw = req.query?.__path;
+  if (Array.isArray(raw)) raw = raw.join("/");
+  if (!raw) {
+    const url = req.url || "";
+    raw = url.split("?")[0].replace(/^\/api\/?/, "");
+  }
+  return String(raw)
+    .split("/")
+    .map((s) => decodeURIComponent(s))
+    .filter(Boolean);
+}
+
 export default async function handler(req, res) {
   try {
-    const segments = [].concat(req.query.path || []);
+    const segments = pathSegments(req);
     await ensureSeeded();
 
     // --- Server-side login: POST /api/auth/login -------------------------
@@ -149,6 +167,9 @@ export default async function handler(req, res) {
     res.setHeader("Allow", "GET, POST, PATCH, DELETE");
     return res.status(405).json({ error: "Method not allowed" });
   } catch (err) {
+    if (err instanceof DbNotConfiguredError) {
+      return res.status(503).json({ error: err.message });
+    }
     console.error("[api] error:", err);
     return res.status(500).json({ error: "Internal server error" });
   }

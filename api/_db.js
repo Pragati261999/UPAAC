@@ -6,8 +6,21 @@
 // Uses Neon's serverless HTTP driver (no connection pool / WebSocket needed),
 // which is well suited to short-lived serverless function invocations.
 
+import { readFileSync } from "node:fs";
 import { neon } from "@neondatabase/serverless";
-import seed from "../db.json" with { type: "json" };
+
+// Read the seed at runtime from a path traced relative to this module. This
+// avoids JSON import-attribute syntax so it works on any Node 18+ runtime, and
+// @vercel/nft bundles db.json alongside the function.
+const seed = JSON.parse(readFileSync(new URL("../db.json", import.meta.url), "utf8"));
+
+// Thrown when no database is configured, so the API can answer 503 (not 500).
+export class DbNotConfiguredError extends Error {
+  constructor() {
+    super("Database is not configured. Connect a Neon/Postgres store and set DATABASE_URL.");
+    this.name = "DbNotConfiguredError";
+  }
+}
 
 let sql;
 
@@ -19,9 +32,7 @@ function getSql() {
       process.env.POSTGRES_PRISMA_URL ||
       process.env.DATABASE_URL_UNPOOLED ||
       process.env.POSTGRES_URL_NON_POOLING;
-    if (!connectionString) {
-      throw new Error("No Postgres connection string found (set DATABASE_URL or POSTGRES_URL).");
-    }
+    if (!connectionString) throw new DbNotConfiguredError();
     sql = neon(connectionString);
   }
   return sql;
@@ -38,7 +49,12 @@ export async function query(text, params = []) {
 let seededPromise;
 
 export function ensureSeeded() {
-  if (!seededPromise) seededPromise = doSeed();
+  if (!seededPromise) {
+    seededPromise = doSeed().catch((err) => {
+      seededPromise = undefined; // allow a later retry (e.g. once the DB is connected)
+      throw err;
+    });
+  }
   return seededPromise;
 }
 
