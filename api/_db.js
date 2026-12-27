@@ -38,10 +38,11 @@ function getSql() {
   return sql;
 }
 
-// Normalised query helper: always returns { rows: [...] } regardless of driver
-// result shape.
+// Normalised query helper: always returns { rows: [...] }.
+// The Neon HTTP driver returned by neon() is called as an ordinary function —
+// sql(text, params) — it has no `.query()` method (that is on Pool/Client).
 export async function query(text, params = []) {
-  const result = await getSql().query(text, params);
+  const result = await getSql()(text, params);
   const rows = Array.isArray(result) ? result : (result?.rows ?? []);
   return { rows };
 }
